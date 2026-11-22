@@ -1,16 +1,16 @@
-DatabaseCli = src/DatabaseCli/init.cpp src/DatabaseCli/DisplayHelp.cpp
+DatabaseCli = src/DatabaseCli/init.cpp src/DatabaseCli/DisplayHelp.cpp src/DatabaseCli/helpers.cpp
 
 FILES += $(DatabaseCli)
 
 OBJS = $(FILES:.cpp=.o)
 
-FLAGS = -Wall -Wextra -Werror -fsanitize=address -g
+FLAGS = -std=c++17 -Wall -Wextra -Werror -fsanitize=address -g
 
 NAME = rmoudb
 
 CPP = c++
 
-HEADERS = includes/*.hpp
+HEADERS = $(wildcard include/*.hpp)
 
 dep : re
 	@clear

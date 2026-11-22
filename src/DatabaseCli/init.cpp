@@ -11,6 +11,8 @@ DatabaseCli::DatabaseCli()
     Cli_Commands_Set.insert("GET");
     Cli_Commands_Set.insert("DELETE");
     Cli_Commands_Set.insert("EXISTS");
+    Cli_Commands_Set.insert("--help");
+    Cli_Commands_Set.insert("HELP");
 }
 
 int main(int ac, char *av[])
@@ -46,7 +48,7 @@ int main(int ac, char *av[])
             continue;
 
 
-        if (Cli.getCli_Commands_Set().find(tokens[0]) == Cli.getCli_Commands_Set().end())
+        if (!Cli.isValidCommand(tokens[0]))
             cout << "Error: invalid Query" << endl;
         // else
             

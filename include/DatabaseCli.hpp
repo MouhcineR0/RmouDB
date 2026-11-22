@@ -6,10 +6,13 @@
 #include <vector>
 #include <unordered_set>
 #include <sstream>
+#include <stdexcept>
+
+#include "DatabaseAPI.hpp"
 
 using namespace std;
 
-// #define endl '\n'
+#define endl '\n'
 
 enum Cli_Commands
 {
@@ -26,30 +29,28 @@ enum Cli_Commands
 
 #define ExitGeneralError 1
 #define ExitSuccess 0
-#define CommandNotExecutable 126 
-
+#define CommandNotExecutable 126
 
 class DatabaseCli
 {
-    private:
-        std::unordered_set<string> Cli_Commands_Set;
+private:
+    DatabaseApi dbAPI;
+    std::unordered_set<string> Cli_Commands_Set;
 
-    public:
+public:
+    DatabaseCli();
 
-        DatabaseCli();
+    void DisplayHelp();
+    // Cli Errors displayer
+    void DisplayError(const string &error, int ExitStatus);
+    // valid starting commands -- no checking arguments yet
+    bool isValidCommand(string token);
+    // checking valid query
+    bool QueryParser(vector<string> &tokens);
 
-        void DisplayHelp();
-
-        // Cli Errors displayer
-        void DisplayError(const string &error, int ExitStatus)
-        {
-            cerr << "Error: " << error << endl;
-            exit(ExitStatus);
-        };
-
-        const unordered_set<string> &getCli_Commands_Set() const
-        {
-            return Cli_Commands_Set;
-        }
-
+    // getters
+    const unordered_set<string> &getCli_Commands_Set() const
+    {
+        return Cli_Commands_Set;
+    }
 };
