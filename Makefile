@@ -1,0 +1,41 @@
+DatabaseCli = src/DatabaseCli/init.cpp src/DatabaseCli/DisplayHelp.cpp
+
+FILES += $(DatabaseCli)
+
+OBJS = $(FILES:.cpp=.o)
+
+FLAGS = -Wall -Wextra -Werror -fsanitize=address -g
+
+NAME = rmoudb
+
+CPP = c++
+
+HEADERS = includes/*.hpp
+
+dep : re
+	@clear
+	@./$(NAME)
+
+all : $(NAME)
+
+$(NAME) : $(OBJS)
+	$(CPP) $(FLAGS) $(OBJS) -o $(NAME)
+
+%.o : %.cpp $(HEADERS)
+	$(CPP) $(FLAGS) -c $< -o $@
+
+clean :
+	rm -rf $(OBJS)
+
+fclean : clean
+	rm -rf $(NAME)
+
+re : fclean all
+
+.PHONY : clean
+
+push :
+	@git checkout $(BRANCH)
+	@git add .
+	@git commit -m "$(MSG)"
+	@git push origin $(BRANCH)
