@@ -34,7 +34,7 @@ re : fclean all
 
 .PHONY : clean
 
-push :
+push : fclean
 	@git checkout $(BRANCH)
 	@git add .
 	@git commit -m "$(MSG)"
