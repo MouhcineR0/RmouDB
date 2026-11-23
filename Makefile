@@ -1,4 +1,4 @@
-DatabaseCli = src/DatabaseCli/init.cpp src/DatabaseCli/DisplayHelp.cpp src/DatabaseCli/helpers.cpp
+DatabaseCli = src/DatabaseCli/init.cpp src/DatabaseCli/DisplayHelp.cpp src/DatabaseCli/helpers.cpp src/DatabaseCli/ExecuteCommand.cpp src/DatabaseCli/QueryParser.cpp
 
 FILES += $(DatabaseCli)
 

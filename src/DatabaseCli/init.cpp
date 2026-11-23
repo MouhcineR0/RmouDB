@@ -47,11 +47,11 @@ int main(int ac, char *av[])
         if (tokens.empty())
             continue;
 
-
-        if (!Cli.isValidCommand(tokens[0]))
-            cout << "Error: invalid Query" << endl;
-        // else
-            
+        if (Cli.QueryParser(tokens))
+        {
+            // Executing Queries
+            Cli.ExecuteCommand(tokens);
+        }
     }
     return 0;
 }

@@ -2,7 +2,7 @@
 
 bool DatabaseCli::isValidCommand(string token)
 {
-    return this->getCli_Commands_Set().find(token) == this->getCli_Commands_Set().end();
+    return this->getCli_Commands_Set().find(token) != this->getCli_Commands_Set().end();
 }
 
 void DatabaseCli::DisplayError(const string &error, int ExitStatus)

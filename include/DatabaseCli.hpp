@@ -47,6 +47,8 @@ public:
     bool isValidCommand(string token);
     // checking valid query
     bool QueryParser(vector<string> &tokens);
+    // Calling dbAPI commands
+    void ExecuteCommand(vector<string> &tokens);
 
     // getters
     const unordered_set<string> &getCli_Commands_Set() const

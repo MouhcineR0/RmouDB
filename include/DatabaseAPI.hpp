@@ -2,10 +2,10 @@
 
 #include <iostream>
 #include <string>
-#include <cstring>
 #include <vector>
-#include <unordered_set>
 #include <sstream>
+#include <filesystem>
+#include <fstream>
 
 using namespace std;
 
@@ -14,14 +14,16 @@ using namespace std;
 class DatabaseApi
 {
 private:
-    std::string currentDatabase;
+    filesystem::path rootPath = "./databases";
+    string currentDatabase;
+    fstream dataFile;
     bool opened = false;
 
 public:
-    DatabaseApi();
-    bool create(const std::string &name);
-    bool open(const std::string &name);
-    void close();
+    DatabaseApi() {};
+    bool create(const string &name) {};
+    bool open(const string &name) {};
+    void close() {};
 
-    bool isOpen() const;
+    // bool isOpen() const;
 };
