@@ -20,10 +20,10 @@ private:
     bool opened = false;
 
 public:
-    DatabaseApi() {};
-    bool create(const string &name) {};
-    bool open(const string &name) {};
-    void close() {};
+    DatabaseApi();
+    void create(const string &name);
+    void open(const string &name);
+    void close();
 
     // bool isOpen() const;
 };
