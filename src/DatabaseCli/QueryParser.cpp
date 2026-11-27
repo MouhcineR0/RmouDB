@@ -28,7 +28,7 @@ bool DatabaseCli::QueryParser(vector<string> &tokens)
         }
         else if (cmd == "PUT")
         {
-            if (tokens.size() < 3)
+            if (tokens.size() != 3)
                 throw invalid_argument("Usage: PUT <key> <value>");
         }
         else if (cmd == "GET")

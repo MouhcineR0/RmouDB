@@ -8,12 +8,12 @@ void DatabaseCli::ExecuteCommand(vector<string> &tokens)
 
         if (cmd == "OPEN")
             this->dbAPI.open(tokens[1]);
-        if (cmd == "CREATE")
+        else if (cmd == "CREATE")
             this->dbAPI.create(tokens[1]);
-        // else if (cmd == "CLOSE")
-        // {
-        //     this->dbAPI.close();
-        // }
+        else if (cmd == "CLOSE")
+            this->dbAPI.close();
+        else if (cmd == "PUT")
+            this->dbAPI.put(tokens[1], tokens[2]);
     }
     catch (exception &err)
     {
