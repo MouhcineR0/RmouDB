@@ -14,6 +14,8 @@ void DatabaseCli::ExecuteCommand(vector<string> &tokens)
             this->dbAPI.close();
         else if (cmd == "PUT")
             this->dbAPI.put(tokens[1], tokens[2]);
+        else if (cmd == "GET")
+            this->dbAPI.get(tokens[1]);
     }
     catch (exception &err)
     {

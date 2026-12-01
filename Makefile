@@ -1,6 +1,6 @@
 DatabaseCli = src/DatabaseCli/init.cpp src/DatabaseCli/DisplayHelp.cpp src/DatabaseCli/helpers.cpp src/DatabaseCli/ExecuteCommand.cpp src/DatabaseCli/QueryParser.cpp
 
-DatabaseAPI = src/DatabaseApi/create.cpp src/DatabaseApi/init.cpp src/DatabaseApi/open.cpp src/DatabaseApi/put.cpp src/DatabaseApi/close.cpp
+DatabaseAPI = src/DatabaseApi/create.cpp src/DatabaseApi/init.cpp src/DatabaseApi/open.cpp src/DatabaseApi/put.cpp src/DatabaseApi/close.cpp src/DatabaseApi/get.cpp
 
 
 FILES += $(DatabaseCli)
@@ -16,7 +16,7 @@ CPP = c++
 
 HEADERS = $(wildcard include/*.hpp)
 
-dep : re
+dep : all
 	@clear
 	@./$(NAME)
 

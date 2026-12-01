@@ -7,6 +7,8 @@ void DatabaseApi::close()
         throw std::runtime_error("No database is currently open");
 
     dataFile.close();
-    currentDatabase.clear();
     opened = false;
+    
+    currentDatabase.clear();
+    index.clear();
 }

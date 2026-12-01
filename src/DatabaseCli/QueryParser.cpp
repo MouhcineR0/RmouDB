@@ -12,7 +12,6 @@ bool DatabaseCli::QueryParser(vector<string> &tokens)
 
         if (cmd == "OPEN")
         {
-            cout << "here" << endl;
             if (tokens.size() != 2)
                 throw invalid_argument("Usage: OPEN <database_name>");
         }
