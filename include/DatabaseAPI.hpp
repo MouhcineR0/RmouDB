@@ -11,6 +11,9 @@ using namespace std;
 
 #define endl '\n'
 
+uint32_t readUint32(const char *bytes);
+void appendUint32(string &buffer, uint32_t n);
+
 class DatabaseApi
 {
 private:
@@ -22,6 +25,7 @@ private:
 
 public:
     DatabaseApi();
+    void LoadRecords();
     void create(const string &name);
     void open(const string &name);
     void get(const string &key);

@@ -1,11 +1,5 @@
 #include "../../include/DatabaseAPI.hpp"
 
-static void appendUint32(string &buffer, uint32_t n)
-{
-    for (int i = 0; i < 4; i++)
-        buffer.push_back(static_cast<char>((n >> (8 * i)) & 0xFF));
-}
-
 void DatabaseApi::put(const string &key, const string &value)
 {
     if (!opened)
@@ -38,4 +32,5 @@ void DatabaseApi::put(const string &key, const string &value)
 
     
     index[key] = static_cast<uint64_t>(offset);
+    cout << "OK!" << endl;
 }

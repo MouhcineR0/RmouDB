@@ -30,6 +30,9 @@ void DatabaseApi::open(const string &name)
     if (!dataFile.is_open())
         throw runtime_error("Cannot open database data file");
 
+    // load records on index hash table
+    this->LoadRecords();
+
     cout << "database " << name << " opened"<< endl;
     currentDatabase = name;
     opened = true;

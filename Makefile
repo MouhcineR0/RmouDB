@@ -1,6 +1,7 @@
 DatabaseCli = src/DatabaseCli/init.cpp src/DatabaseCli/DisplayHelp.cpp src/DatabaseCli/helpers.cpp src/DatabaseCli/ExecuteCommand.cpp src/DatabaseCli/QueryParser.cpp
 
-DatabaseAPI = src/DatabaseApi/create.cpp src/DatabaseApi/init.cpp src/DatabaseApi/open.cpp src/DatabaseApi/put.cpp src/DatabaseApi/close.cpp src/DatabaseApi/get.cpp
+DatabaseAPI = src/DatabaseApi/create.cpp src/DatabaseApi/init.cpp src/DatabaseApi/open.cpp src/DatabaseApi/put.cpp src/DatabaseApi/close.cpp src/DatabaseApi/get.cpp \
+			src/DatabaseApi/LoadRecords.cpp src/DatabaseApi/serialization.cpp
 
 
 FILES += $(DatabaseCli)
