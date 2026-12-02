@@ -9,28 +9,8 @@ void DatabaseApi::put(const string &key, const string &value)
     if (key.size() > 1024 || value.size() > 1024 * 1024)
         throw runtime_error("Key or value is too large");
 
-    
-    string record;
-    record.push_back(1); 
-    appendUint32(record, static_cast<uint32_t>(key.size()));
-    appendUint32(record, static_cast<uint32_t>(value.size()));
-    record += key;
-    record += value;
+    streamoff offset = this->PushRecord(PUT_MODE, key, value);
 
-    
-    dataFile.clear();
-    dataFile.seekp(0, ios::end);
-    streamoff offset = dataFile.tellp();
-    if (offset < 0)
-        throw runtime_error("Cannot find the end of the data file");
-
-    
-    dataFile.write(record.data(), record.size());
-    dataFile.flush();
-    if (!dataFile)
-        throw runtime_error("Write failed");
-
-    
     index[key] = static_cast<uint64_t>(offset);
     cout << "OK!" << endl;
 }

@@ -3,7 +3,7 @@
 void DatabaseCli::DisplayHelp()
 {
     cout <<
-    R"(ForgeDB - Available Commands inside the CLI
+    R"(RmouDB - Available Commands inside the CLI
 
   CREATE <db>          Create a new database
   OPEN <db>            Open an existing database
@@ -15,7 +15,7 @@ void DatabaseCli::DisplayHelp()
   EXISTS <key>         Check if a key exists
 
   HELP, --help         Show this help message
-  EXIT                 Exit ForgeDB)"
+  EXIT                 Exit RmouDB)"
   
   << endl;
   exit(ExitSuccess);

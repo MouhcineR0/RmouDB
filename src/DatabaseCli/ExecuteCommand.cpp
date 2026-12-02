@@ -16,6 +16,15 @@ void DatabaseCli::ExecuteCommand(vector<string> &tokens)
             this->dbAPI.put(tokens[1], tokens[2]);
         else if (cmd == "GET")
             this->dbAPI.get(tokens[1]);
+        else if (cmd == "DELETE")
+            this->dbAPI.delete_key(tokens[1]);
+        else if (cmd == "EXIT")
+        {
+            this->dbAPI.close();
+            exit(0);
+        }
+        else if (cmd == "HELP" || cmd == "--help")
+            this->DisplayHelp();
     }
     catch (exception &err)
     {

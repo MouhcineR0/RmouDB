@@ -20,7 +20,7 @@ void DatabaseApi::get(const string &key)
     if (!dataFile.read(header, sizeof(header)))
         throw runtime_error("error: Corrupted data file, cannot read record header");
 
-    if (header[0] != 1)
+    if (header[0] != PUT_MODE)
         throw invalid_argument("error: getting query instead of PUT");
 
     size_t KeySize = readUint32(header + 1);

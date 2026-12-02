@@ -45,7 +45,7 @@ bool DatabaseCli::QueryParser(vector<string> &tokens)
             if (tokens.size() != 2)
                 throw invalid_argument("Usage: EXISTS <key>");
         }
-        else if (cmd == "EXIT" || cmd == "CLOSE" ||
+        else if (cmd == "EXIT" ||
                  cmd == "HELP" || cmd == "--help")
         {
             if (tokens.size() != 1)

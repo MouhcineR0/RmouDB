@@ -1,5 +1,7 @@
 #include "../../include/DatabaseAPI.hpp"
 
+// loading WAL records into the hashmap
+
 void DatabaseApi::LoadRecords()
 {
     try
@@ -27,7 +29,7 @@ void DatabaseApi::LoadRecords()
             uint32_t keySize = readUint32(header + 1);
             uint32_t valueSize = readUint32(header + 5);
 
-            if (header[0] != 1)
+            if (header[0] != PUT_MODE && header[0] != DELETE_MODE)
                 throw runtime_error("Corrupted data file: unknown record type");
             if (keySize == 0 || keySize > 1024 || valueSize > 1024 * 1024)
                 throw runtime_error("Corrupted data file: invalid record size");
@@ -40,15 +42,47 @@ void DatabaseApi::LoadRecords()
             if (!dataFile.read(&key[0], keySize))
                 throw runtime_error("Corrupted data file: cannot read key");
 
-            index[key] = offset;
+            if (header[0] == DELETE_MODE && valueSize != 0)
+                throw runtime_error("error: Corrupted data file: DELETE_MODE has value");
+            if (header[0] == PUT_MODE)
+                index[key] = offset;
+            if (header[0] == DELETE_MODE)
+                index.erase(key);
             offset += recordSize; // jumps over the value without reading it
         }
         cout << "WAL records loaded!" << endl;
     }
-    catch (...)
+    catch (exception &err)
     {
         dataFile.close();
         index.clear();
-        throw runtime_error("error: failed loading WAL records");
+        throw runtime_error(err.what());
     }
+}
+
+// put single record into WAL
+
+streamoff DatabaseApi::PushRecord(int type, const string &key, const string &value)
+{
+    string record;
+
+    record.push_back(type);
+    
+    appendUint32(record, static_cast<uint32_t>(key.size()));
+    appendUint32(record, static_cast<uint32_t>(value.size()));
+    
+    record += key;
+    record += value;
+
+    dataFile.clear();
+    dataFile.seekp(0, ios::end);
+    streamoff offset = dataFile.tellp();
+    if (offset < 0)
+        throw runtime_error("Cannot find the end of the data file");
+
+    dataFile.write(record.data(), record.size());
+    dataFile.flush();
+    if (!dataFile)
+        throw runtime_error("Write failed");
+    return offset;
 }
